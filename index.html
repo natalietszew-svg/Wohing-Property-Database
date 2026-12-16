@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>和興地產 | Wo Hing Property Agency</title>
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Vector Icons -->
@@ -42,16 +42,41 @@
   </script>
 
   <style>
-    body { -webkit-tap-highlight-color: transparent; }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .table-scroll-box {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .property-grid-table {
+      width: 100%;
+      min-width: 1380px;
+      border-collapse: collapse;
+    }
+
+    .property-grid-table th,
+    .property-grid-table td {
+      vertical-align: middle;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #printable-form, #printable-form * { visibility: visible; }
       #printable-form { position: absolute; left: 0; top: 0; width: 100%; }
       .no-print { display: none !important; }
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+
+    ::-webkit-scrollbar { width: 6px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f5ece1; }
-    ::-webkit-scrollbar-thumb { background: #d1bfae; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: #c5ad96; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8c5830; }
   </style>
 </head>
 <body class="bg-cream text-slate-900 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-800 selection:text-white">
@@ -59,18 +84,18 @@
   <!-- TOP HEADER & BRANDING -->
   <header class="bg-white border-b border-brand-200 sticky top-0 z-40 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center gap-4">
-      
+
       <!-- BRAND LOGO & TITLE -->
-      <div class="flex items-center gap-3">
-        <img src="Gemini_Generated_Image_y7ddley7ddley7dd.png" alt="和興地產 Logo" class="h-12 sm:h-16 w-auto object-contain" onerror="this.style.display='none'"/>
-        <div class="border-l border-brand-200 pl-3">
-          <h1 class="text-base font-bold text-brand-900 tracking-tight" data-i18n="sys_title">和興地產物業管理系統</h1>
-          <p class="text-xs text-slate-500">Wo Hing Property Agency Management System</p>
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="Gemini_Generated_Image_y7ddley7ddley7dd.png" alt="和興地產 Logo" class="h-12 sm:h-16 w-auto object-contain shrink-0" onerror="this.style.display='none'"/>
+        <div class="border-l border-brand-200 pl-3 min-w-0">
+          <h1 class="text-base font-bold text-brand-900 tracking-tight truncate" data-i18n="sys_title">和興地產物業管理系統</h1>
+          <p class="text-xs text-slate-500 truncate">Wo Hing Property Agency Management System</p>
         </div>
       </div>
 
       <!-- CONTACT & LANGUAGE SWITCHER -->
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-4 shrink-0">
         <div class="hidden md:flex flex-col text-right text-xs text-slate-600 font-medium">
           <span class="text-brand-900 font-bold"><i class="fa-solid fa-phone-volume mr-1 text-brand-500"></i> 西貢總行 Tel: (852) 2792 8888</span>
           <span class="text-[11px] text-slate-500"><i class="fa-solid fa-certificate mr-1 text-brand-500"></i> 牌照號碼: E-113178(8000)</span>
@@ -84,20 +109,20 @@
 
     <!-- VECTOR ICON NAVIGATION TABS -->
     <nav class="bg-brand-800 text-white border-t border-brand-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto text-xs sm:text-sm font-medium whitespace-nowrap scrollbar-none py-1">
-        <button type="button" onclick="switchTab('index')" id="nav-index" class="nav-btn cursor-pointer px-4 py-2.5 bg-brand-700 text-white font-semibold flex items-center gap-2 transition">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto text-xs sm:text-sm font-medium whitespace-nowrap py-1">
+        <button type="button" onclick="switchTab('index')" id="nav-index" class="nav-btn cursor-pointer px-4 py-2.5 bg-brand-700 text-white font-semibold flex items-center gap-2 transition shrink-0">
           <i class="fa-solid fa-list-ul"></i> <span data-i18n="nav_index">樓盤索引</span>
         </button>
-        <button type="button" onclick="switchTab('edit')" id="nav-edit" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition">
+        <button type="button" onclick="switchTab('edit')" id="nav-edit" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition shrink-0">
           <i class="fa-solid fa-house-chimney-user"></i> <span data-i18n="nav_edit">樓盤詳情與相片</span>
         </button>
-        <button type="button" onclick="switchTab('eaa')" id="nav-eaa" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition">
+        <button type="button" onclick="switchTab('eaa')" id="nav-eaa" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition shrink-0">
           <i class="fa-solid fa-file-contract"></i> <span data-i18n="nav_eaa">地產表格 (EAA)</span>
         </button>
-        <button type="button" onclick="switchTab('deal')" id="nav-deal" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition">
+        <button type="button" onclick="switchTab('deal')" id="nav-deal" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition shrink-0">
           <i class="fa-solid fa-file-invoice-dollar"></i> <span data-i18n="nav_deal">成交記錄冊</span>
         </button>
-        <button type="button" onclick="switchTab('calc')" id="nav-calc" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition">
+        <button type="button" onclick="switchTab('calc')" id="nav-calc" class="nav-btn cursor-pointer px-4 py-2.5 text-brand-100 hover:bg-brand-700/60 flex items-center gap-2 transition shrink-0">
           <i class="fa-solid fa-calculator"></i> <span data-i18n="nav_calc">按揭與印花稅</span>
         </button>
       </div>
@@ -105,51 +130,51 @@
   </header>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full space-y-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full min-w-0 space-y-6">
 
     <!-- METRICS DASHBOARD -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none">
-        <div>
-          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="stat_total">總樓盤數</p>
+      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none min-w-0">
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider truncate" data-i18n="stat_total">總樓盤數</p>
           <p id="stat-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
         </div>
-        <div class="w-10 h-10 bg-brand-50 text-brand-800 flex items-center justify-center text-base border border-brand-200">
+        <div class="w-10 h-10 bg-brand-50 text-brand-800 flex items-center justify-center text-base border border-brand-200 shrink-0">
           <i class="fa-solid fa-building"></i>
         </div>
       </div>
-      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none">
-        <div>
-          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="stat_sale">現正出售</p>
+      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none min-w-0">
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider truncate" data-i18n="stat_sale">現正出售</p>
           <p id="stat-sale" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
         </div>
-        <div class="w-10 h-10 bg-emerald-50 text-emerald-700 flex items-center justify-center text-base border border-emerald-200">
+        <div class="w-10 h-10 bg-emerald-50 text-emerald-700 flex items-center justify-center text-base border border-emerald-200 shrink-0">
           <i class="fa-solid fa-tags"></i>
         </div>
       </div>
-      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none">
-        <div>
-          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="stat_rent">現正出租</p>
+      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none min-w-0">
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider truncate" data-i18n="stat_rent">現正出租</p>
           <p id="stat-rent" class="text-2xl font-bold text-amber-700 mt-1">0</p>
         </div>
-        <div class="w-10 h-10 bg-amber-50 text-amber-700 flex items-center justify-center text-base border border-amber-200">
+        <div class="w-10 h-10 bg-amber-50 text-amber-700 flex items-center justify-center text-base border border-amber-200 shrink-0">
           <i class="fa-solid fa-key"></i>
         </div>
       </div>
-      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none">
-        <div>
-          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="stat_avg">平均實用呎價</p>
+      <div class="bg-white p-4 border border-brand-200 shadow-2xs flex items-center justify-between rounded-none min-w-0">
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-wider truncate" data-i18n="stat_avg">平均實用呎價</p>
           <p id="stat-avgprice" class="text-2xl font-bold text-brand-800 mt-1">$0</p>
         </div>
-        <div class="w-10 h-10 bg-brand-50 text-brand-800 flex items-center justify-center text-base border border-brand-200">
+        <div class="w-10 h-10 bg-brand-50 text-brand-800 flex items-center justify-center text-base border border-brand-200 shrink-0">
           <i class="fa-solid fa-chart-line"></i>
         </div>
       </div>
     </section>
 
     <!-- VIEW 1: PROPERTY INDEX -->
-    <section id="view-index" class="view-panel space-y-4">
-      
+    <section id="view-index" class="view-panel space-y-4 min-w-0">
+
       <!-- FILTER TOOLBAR -->
       <div class="bg-white p-4 border border-brand-200 shadow-2xs">
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
@@ -201,30 +226,30 @@
 
       <!-- MAIN PROPERTIES TABLE -->
       <div class="bg-white border border-brand-200 shadow-2xs overflow-hidden">
-        <div class="overflow-x-auto w-full">
-          <table class="w-full text-left border-collapse text-sm min-w-[1150px]">
+        <div class="table-scroll-box">
+          <table class="property-grid-table text-left text-sm">
             <thead>
-              <tr class="bg-brand-900 text-brand-100 text-xs uppercase tracking-wider font-semibold">
-                <th class="p-3.5" data-i18n="th_ref">編號 SKU</th>
-                <th class="p-3.5" data-i18n="th_status">狀態</th>
-                <th class="p-3.5" data-i18n="th_estate">地區 / 屋苑名稱</th>
-                <th class="p-3.5" data-i18n="th_block">詳細座向</th>
-                <th class="p-3.5" data-i18n="th_features">間隔 / 景觀 / 管理費</th>
-                <th class="p-3.5" data-i18n="th_area">實用 / 建築面積</th>
-                <th class="p-3.5" data-i18n="th_price">叫價 / 租金</th>
-                <th class="p-3.5" data-i18n="th_sqft">實用呎價</th>
-                <th class="p-3.5" data-i18n="th_contact">業主 / 聯絡人與牌照</th>
-                <th class="p-3.5 text-center" data-i18n="th_photos">相片</th>
-                <th class="p-3.5" data-i18n="th_updated">最後更新時間</th>
-                <th class="p-3.5 text-center" data-i18n="th_actions">操作</th>
+              <tr class="bg-brand-900 text-brand-100 text-xs tracking-wider font-semibold">
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_ref">編號 SKU</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_status">狀態</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_estate">地區 / 屋苑名稱</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_block">詳細座向</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_features">間隔 / 景觀 / 管理費</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_area">實用 / 建築面積</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_price">叫價 / 租金</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_sqft">實用呎價</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_contact">業主 / 聯絡人與牌照</th>
+                <th class="p-3.5 text-center whitespace-nowrap" data-i18n="th_photos">相片</th>
+                <th class="p-3.5 whitespace-nowrap" data-i18n="th_updated">最後更新時間</th>
+                <th class="p-3.5 text-center whitespace-nowrap" data-i18n="th_actions">操作</th>
               </tr>
             </thead>
             <tbody id="listing-table-body" class="divide-y divide-slate-200 font-medium text-slate-800"></tbody>
           </table>
         </div>
-        <div class="bg-brand-900 text-brand-100 text-xs px-4 py-3 flex justify-between items-center border-t border-brand-800">
+        <div class="bg-brand-900 text-brand-100 text-xs px-4 py-3 flex justify-between items-center border-t border-brand-800 gap-3">
           <span id="showing-count" class="font-medium">顯示 0 個樓盤</span>
-          <button type="button" onclick="createNewProperty()" class="cursor-pointer bg-brand-700 hover:bg-brand-600 text-white px-3.5 py-1.5 font-bold transition flex items-center gap-1.5 shadow-2xs">
+          <button type="button" onclick="createNewProperty()" class="cursor-pointer bg-brand-700 hover:bg-brand-500 text-white px-3.5 py-1.5 font-bold transition flex items-center gap-1.5 shadow-2xs shrink-0">
             <i class="fa-solid fa-plus text-xs"></i> <span data-i18n="btn_new">新增樓盤</span>
           </button>
         </div>
@@ -234,7 +259,7 @@
     <!-- VIEW 2: DETAILS & PHOTO EDITOR -->
     <section id="view-edit" class="view-panel hidden space-y-5">
       <form id="property-form" onsubmit="saveProperty(event)" class="bg-white p-6 sm:p-8 border border-brand-200 shadow-2xs space-y-5">
-        
+
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 gap-3">
           <h2 id="form-title-text" class="text-lg font-bold text-slate-900 flex items-center gap-2">
             <i class="fa-solid fa-pen-to-square text-brand-800"></i> 樓盤詳情與相片編輯
@@ -500,12 +525,12 @@
           </button>
         </div>
         <div class="flex flex-wrap gap-1 pt-2 border-t border-slate-200">
-          <button type="button" onclick="setEAAFormType('form1')" id="btn-form1" class="cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 1</button>
-          <button type="button" onclick="setEAAFormType('form2')" id="btn-form2" class="cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 2</button>
-          <button type="button" onclick="setEAAFormType('form3')" id="btn-form3" class="cursor-pointer px-3 py-1.5 bg-brand-800 text-white text-xs font-bold">Form 3 (賣方代理協議)</button>
-          <button type="button" onclick="setEAAFormType('form4')" id="btn-form4" class="cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 4</button>
-          <button type="button" onclick="setEAAFormType('form5')" id="btn-form5" class="cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 5</button>
-          <button type="button" onclick="setEAAFormType('form6')" id="btn-form6" class="cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 6</button>
+          <button type="button" onclick="setEAAFormType('form1')" id="btn-form1" class="eaa-form-btn cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 1</button>
+          <button type="button" onclick="setEAAFormType('form2')" id="btn-form2" class="eaa-form-btn cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 2</button>
+          <button type="button" onclick="setEAAFormType('form3')" id="btn-form3" class="eaa-form-btn cursor-pointer px-3 py-1.5 bg-brand-800 text-white text-xs font-bold">Form 3 (賣方代理協議)</button>
+          <button type="button" onclick="setEAAFormType('form4')" id="btn-form4" class="eaa-form-btn cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 4</button>
+          <button type="button" onclick="setEAAFormType('form5')" id="btn-form5" class="eaa-form-btn cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 5</button>
+          <button type="button" onclick="setEAAFormType('form6')" id="btn-form6" class="eaa-form-btn cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold">Form 6</button>
         </div>
       </div>
       <div id="printable-form" class="bg-white p-8 sm:p-12 border border-brand-200 shadow-xs max-w-4xl mx-auto space-y-4 text-xs leading-relaxed"></div>
@@ -518,17 +543,17 @@
           <h2 class="text-base font-bold text-slate-900"><i class="fa-solid fa-file-invoice-dollar text-brand-800 mr-2"></i> 成交記錄冊</h2>
           <button type="button" onclick="window.print()" class="cursor-pointer px-4 py-2 bg-slate-800 text-white text-xs font-bold">列印</button>
         </div>
-        <div class="overflow-x-auto w-full">
-          <table class="w-full text-left border-collapse text-sm min-w-[700px]">
+        <div class="table-scroll-box">
+          <table class="w-full text-left border-collapse text-sm min-w-[760px]">
             <thead>
               <tr class="bg-brand-900 text-white text-xs uppercase">
-                <th class="p-3">編號 SKU</th>
-                <th class="p-3">物業名稱</th>
-                <th class="p-3">狀態</th>
-                <th class="p-3">成交價 / 租金</th>
-                <th class="p-3">實用面積</th>
-                <th class="p-3">聯絡人 / 牌號</th>
-                <th class="p-3">備註</th>
+                <th class="p-3 whitespace-nowrap">編號 SKU</th>
+                <th class="p-3 whitespace-nowrap">物業名稱</th>
+                <th class="p-3 whitespace-nowrap">狀態</th>
+                <th class="p-3 whitespace-nowrap">成交價 / 租金</th>
+                <th class="p-3 whitespace-nowrap">實用面積</th>
+                <th class="p-3 whitespace-nowrap">聯絡人 / 牌號</th>
+                <th class="p-3 whitespace-nowrap">備註</th>
               </tr>
             </thead>
             <tbody id="deal-table-body" class="divide-y divide-slate-200 font-medium text-slate-800"></tbody>
@@ -596,7 +621,8 @@
 
   <!-- IMAGE FULLSCREEN MODAL -->
   <div id="image-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="closeImageModal()">
-    <img id="modal-img-element" src="" class="max-w-full max-h-screen object-contain shadow-2xl"/>
+    <button type="button" onclick="closeImageModal()" aria-label="Close image preview" class="cursor-pointer absolute top-4 right-4 bg-white/15 hover:bg-white/25 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold">×</button>
+    <img id="modal-img-element" src="" alt="Property photo preview" onclick="event.stopPropagation()" class="max-w-full max-h-screen object-contain shadow-2xl"/>
   </div>
 
   <!-- FOOTER -->
@@ -614,7 +640,7 @@
   <script>
     const SUPABASE_URL = 'https://ndojbpbkxysncodjfnwu.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_jVBNce5laZHb_DYcvcE4lg_giGTTHxq';
-    
+
     let supabaseClient = null;
     try {
       if (window.supabase) {
@@ -627,6 +653,8 @@
     let currentLang = 'zh';
     let properties = [];
     let currentEAAFormType = 'form3';
+
+    const FALLBACK_PHOTO = 'https://placehold.co/100x75/f1f5f9/94a3b8?text=No+Photo';
 
     const i18n = {
       zh: {
@@ -669,7 +697,9 @@
         th_photos: "相片",
         th_updated: "最後更新時間",
         th_actions: "操作",
-        btn_new: "新增樓盤"
+        btn_new: "新增樓盤",
+        footer_name: "和興地產 Wo Hing Property Agency",
+        footer_desc: "專營西貢市中心、清水灣獨立屋、銀線灣豪宅、白沙灣村屋及車位買賣租賃"
       },
       en: {
         sys_title: "Wo Hing Property Agency",
@@ -711,9 +741,24 @@
         th_photos: "Photos",
         th_updated: "Last Updated",
         th_actions: "Actions",
-        btn_new: "New Listing"
+        btn_new: "New Listing",
+        footer_name: "Wo Hing Property Agency",
+        footer_desc: "Specializing in Sai Kung Town, Clear Water Bay Houses, Silverstrand Luxury, Pak Sha Wan Villages & Car Parks"
       }
     };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/`/g, '&#96;');
+    }
 
     function formatDateTime(isoString) {
       if (!isoString) return '--';
@@ -772,6 +817,9 @@
 
       renderListings();
       renderDealRecords();
+      if (!document.getElementById('view-eaa').classList.contains('hidden')) {
+        renderEAAForm();
+      }
     }
 
     function savePropertiesToStorage() {
@@ -792,17 +840,23 @@
       } catch (e) {}
     }
 
-    window.onload = function() {
+    window.addEventListener('DOMContentLoaded', () => {
       loadPropertiesData();
       runMortgageCalc();
-    };
+      setEAAFormType(currentEAAFormType);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeImageModal();
+    });
 
     async function loadPropertiesData() {
-      // Load cached properties first so the screen is never blank
       loadPropertiesFromStorageFallback();
       sortPropertiesBySku();
       updateDashboardStats();
       renderListings();
+      populateEAADropdown();
+      renderDealRecords();
 
       if (supabaseClient) {
         const { data, error } = await supabaseClient
@@ -810,10 +864,10 @@
           .select('*')
           .order('ref', { ascending: true });
 
-        if (!error && data) {
+        if (!error && Array.isArray(data)) {
           const uniqueMap = new Map();
           data.forEach(p => {
-            const stableRef = (p.ref || p.id || '').trim();
+            const stableRef = String(p.ref || p.id || '').trim();
             if (!stableRef) return;
             uniqueMap.set(stableRef, {
               id: stableRef,
@@ -828,8 +882,8 @@
               unit: p.unit || '',
               price: parseFloat(p.price) || 0,
               priceUnit: p.price_unit || 'WAN',
-              grossArea: parseInt(p.gross_area) || 0,
-              saleableArea: parseInt(p.saleable_area) || 0,
+              grossArea: parseInt(p.gross_area, 10) || 0,
+              saleableArea: parseInt(p.saleable_area, 10) || 0,
               view: p.view || p.direction || '',
               layout: p.layout || '',
               mgmt: p.mgmt || p.car_park || '',
@@ -837,22 +891,21 @@
               contactPhone: p.contact_phone || p.owner_phone || '',
               agentLicence: p.agent_licence || '',
               notes: p.notes || '',
-              photos: Array.isArray(p.photos) ? Array.from(new Set(p.photos)) : [],
+              photos: Array.isArray(p.photos) ? Array.from(new Set(p.photos.filter(Boolean))) : [],
               updatedAt: p.updated_at || null
             });
           });
           properties = Array.from(uniqueMap.values());
+          sortPropertiesBySku();
+          savePropertiesToStorage();
+          updateDashboardStats();
+          renderListings();
+          populateEAADropdown();
+          renderDealRecords();
         } else if (error) {
           console.error("Supabase load error:", error.message);
         }
       }
-
-      sortPropertiesBySku();
-      savePropertiesToStorage();
-      updateDashboardStats();
-      renderListings();
-      populateEAADropdown();
-      renderDealRecords();
     }
 
     function togglePriceUnitOption() {
@@ -897,7 +950,10 @@
         activeNav.classList.remove('text-brand-100');
       }
 
-      if (tabName === 'eaa') renderEAAForm();
+      if (tabName === 'eaa') {
+        populateEAADropdown();
+        renderEAAForm();
+      }
       if (tabName === 'deal') renderDealRecords();
     }
 
@@ -906,14 +962,16 @@
       const sales = properties.filter(p => p.status === 'Sale').length;
       const rents = properties.filter(p => p.status === 'Rent').length;
 
-      let saleablePrices = properties
-        .filter(p => p.status === 'Sale' && p.saleableArea > 0)
+      const saleablePrices = properties
+        .filter(p => p.status === 'Sale' && p.saleableArea > 0 && p.price > 0)
         .map(p => {
-          let full = p.priceUnit === 'THOUSAND' ? (p.price * 1000) : (p.price * 10000);
+          const full = p.priceUnit === 'THOUSAND' ? (p.price * 1000) : (p.price * 10000);
           return full / p.saleableArea;
         });
-      
-      let avgPrice = saleablePrices.length > 0 ? Math.round(saleablePrices.reduce((a, b) => a + b, 0) / saleablePrices.length) : 0;
+
+      const avgPrice = saleablePrices.length > 0
+        ? Math.round(saleablePrices.reduce((a, b) => a + b, 0) / saleablePrices.length)
+        : 0;
 
       document.getElementById('stat-total').innerText = total;
       document.getElementById('stat-sale').innerText = sales;
@@ -922,11 +980,12 @@
     }
 
     function formatPriceDisplay(p) {
+      const priceVal = Number(p.price) || 0;
       if (p.status === 'Rent' || p.status === 'Rented') {
-        if (p.priceUnit === 'WAN') return `$${p.price}萬/月`;
-        return `$${(p.price || 0).toLocaleString()}千/月`;
+        if (p.priceUnit === 'WAN') return `$${priceVal}萬/月`;
+        return `$${priceVal.toLocaleString()}千/月`;
       }
-      return `$${p.price}萬`;
+      return `$${priceVal.toLocaleString()}萬`;
     }
 
     function renderListings() {
@@ -938,7 +997,7 @@
       const tbody = document.getElementById('listing-table-body');
       tbody.innerHTML = '';
 
-      let filtered = properties.filter(p => {
+      const filtered = properties.filter(p => {
         if (districtFilter !== 'ALL' && p.district !== districtFilter) return false;
         if (typeFilter !== 'ALL' && p.type !== typeFilter) return false;
         if (statusFilter !== 'ALL' && p.status !== statusFilter) return false;
@@ -956,10 +1015,10 @@
       }
 
       filtered.forEach(p => {
-        let priceDisplay = formatPriceDisplay(p);
-        let actualFull = p.priceUnit === 'THOUSAND' ? (p.price * 1000) : (p.price * 10000);
-        let sqftPrice = p.saleableArea > 0 ? Math.round(actualFull / p.saleableArea) : 0;
-        let coverPhoto = (p.photos && p.photos.length > 0) ? p.photos[0] : 'https://placehold.co/100x75/f1f5f9/94a3b8?text=No+Photo';
+        const priceDisplay = formatPriceDisplay(p);
+        const actualFull = p.priceUnit === 'THOUSAND' ? ((Number(p.price) || 0) * 1000) : ((Number(p.price) || 0) * 10000);
+        const sqftPrice = p.saleableArea > 0 ? Math.round(actualFull / p.saleableArea) : 0;
+        const coverPhoto = (p.photos && p.photos.length > 0) ? p.photos[0] : FALLBACK_PHOTO;
 
         let statusClass = "bg-slate-100 text-slate-700";
         if (p.status === 'Sale') statusClass = "bg-emerald-50 text-emerald-800 border border-emerald-200";
@@ -967,46 +1026,47 @@
         else if (p.status === 'Sold') statusClass = "bg-blue-50 text-blue-800 border border-blue-200";
         else if (p.status === 'Rented') statusClass = "bg-purple-50 text-purple-800 border border-purple-200";
 
-        let formattedDate = formatDateTime(p.updatedAt);
+        const formattedDate = formatDateTime(p.updatedAt);
+        const blockFloorUnit = [p.block, p.floor, p.unit].filter(Boolean).join(' ') || '--';
 
-        let tr = document.createElement('tr');
-        tr.className = 'hover:bg-brand-50/30 transition border-b border-slate-200';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-brand-50/40 transition border-b border-slate-200';
         tr.innerHTML = `
-          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap">${p.ref}</td>
-          <td class="p-3.5 whitespace-nowrap"><span class="px-2.5 py-1 text-xs font-bold rounded ${statusClass}">${p.status}</span></td>
-          <td class="p-3.5">
-            <div class="font-bold text-slate-900">${p.titleZh || '--'}</div>
-            <div class="text-xs text-slate-400">${p.titleEn || ''}</div>
+          <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(p.ref)}</td>
+          <td class="p-3.5 whitespace-nowrap"><span class="px-2.5 py-1 text-xs font-bold rounded ${statusClass}">${escapeHtml(p.status)}</span></td>
+          <td class="p-3.5 max-w-[230px]">
+            <div class="font-bold text-slate-900 break-words">${escapeHtml(p.titleZh || '--')}</div>
+            <div class="text-xs text-slate-400 break-words">${escapeHtml(p.titleEn || '')}</div>
           </td>
-          <td class="p-3.5 text-slate-700 whitespace-nowrap">${[p.block, p.floor, p.unit].filter(Boolean).join(' ') || '--'}</td>
-          <td class="p-3.5 text-xs space-y-0.5 max-w-[200px]">
-            <div class="font-bold text-slate-800">${p.layout || '--'}</div>
-            <div class="text-slate-600">${p.view || '--'}</div>
-            <div class="text-slate-400">${p.mgmt || ''}</div>
+          <td class="p-3.5 text-slate-700 max-w-[150px] break-words">${escapeHtml(blockFloorUnit)}</td>
+          <td class="p-3.5 text-xs space-y-0.5 max-w-[220px]">
+            <div class="font-bold text-slate-800 break-words">${escapeHtml(p.layout || '--')}</div>
+            <div class="text-slate-600 break-words">${escapeHtml(p.view || '--')}</div>
+            <div class="text-slate-400 break-words">${escapeHtml(p.mgmt || '')}</div>
           </td>
           <td class="p-3.5 whitespace-nowrap">
-            <div><strong class="text-slate-900">${p.saleableArea || 0}</strong> ft (實)</div>
-            <div class="text-xs text-slate-400">${p.grossArea || '--'} ft (建)</div>
+            <div><strong class="text-slate-900">${escapeHtml(p.saleableArea || 0)}</strong> ft (實)</div>
+            <div class="text-xs text-slate-400">${escapeHtml(p.grossArea || '--')} ft (建)</div>
           </td>
-          <td class="p-3.5 font-bold text-brand-800 text-base whitespace-nowrap">${priceDisplay}</td>
+          <td class="p-3.5 font-bold text-brand-800 text-base whitespace-nowrap">${escapeHtml(priceDisplay)}</td>
           <td class="p-3.5 font-semibold text-slate-800 whitespace-nowrap">$${sqftPrice.toLocaleString()}</td>
-          <td class="p-3.5 text-xs space-y-0.5">
-            <div class="font-bold text-slate-900">${p.contactName || '--'} ${p.contactPhone ? `<span class="text-slate-600 font-normal">(${p.contactPhone})</span>` : ''}</div>
-            <div class="text-brand-800 font-semibold">${p.agentLicence ? `牌照: ${p.agentLicence}` : ''}</div>
-            ${p.notes ? `<div class="text-[11px] text-amber-800 bg-amber-50 px-1.5 py-0.5 border border-amber-200 inline-block mt-0.5">${p.notes}</div>` : ''}
+          <td class="p-3.5 text-xs space-y-0.5 max-w-[260px]">
+            <div class="font-bold text-slate-900 break-words">${escapeHtml(p.contactName || '--')} ${p.contactPhone ? `<span class="text-slate-600 font-normal">(${escapeHtml(p.contactPhone)})</span>` : ''}</div>
+            <div class="text-brand-800 font-semibold break-words">${p.agentLicence ? `牌照: ${escapeHtml(p.agentLicence)}` : ''}</div>
+            ${p.notes ? `<div class="text-[11px] text-amber-800 bg-amber-50 px-1.5 py-0.5 border border-amber-200 inline-block mt-0.5 break-words">${escapeHtml(p.notes)}</div>` : ''}
           </td>
           <td class="p-3.5 text-center whitespace-nowrap">
-            <button type="button" onclick="openImageModal('${coverPhoto}')" class="cursor-pointer relative group inline-block">
-              <img src="${coverPhoto}" class="w-12 h-9 object-cover border border-slate-300 rounded"/>
+            <button type="button" data-photo-url="${escapeAttr(coverPhoto)}" onclick="openImageModal(this.dataset.photoUrl)" class="cursor-pointer relative group inline-block">
+              <img src="${escapeAttr(coverPhoto)}" alt="${escapeAttr(p.titleZh || p.ref)}" onerror="this.src='${FALLBACK_PHOTO}'" class="w-12 h-9 object-cover border border-slate-300 rounded"/>
               <span class="absolute -top-1 -right-1 bg-brand-800 text-white text-[9px] w-4 h-4 flex items-center justify-center font-bold rounded-full">${p.photos?.length || 0}</span>
             </button>
           </td>
-          <td class="p-3.5 text-xs text-slate-600 font-medium whitespace-nowrap">${formattedDate}</td>
+          <td class="p-3.5 text-xs text-slate-600 font-medium whitespace-nowrap">${escapeHtml(formattedDate)}</td>
           <td class="p-3.5 text-center whitespace-nowrap">
             <div class="flex items-center justify-center gap-2">
-              <button type="button" onclick="editProperty('${p.ref}')" title="Edit" class="cursor-pointer text-slate-600 hover:text-brand-800 p-1 text-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-              <button type="button" onclick="selectForEAA('${p.ref}')" title="EAA Forms" class="cursor-pointer text-brand-700 hover:text-brand-900 p-1 text-sm"><i class="fa-solid fa-file-contract"></i></button>
-              <button type="button" onclick="deleteProperty('${p.ref}')" title="Delete" class="cursor-pointer text-red-500 hover:text-red-700 p-1 text-sm"><i class="fa-solid fa-trash-can"></i></button>
+              <button type="button" data-ref="${escapeAttr(p.ref)}" onclick="editProperty(this.dataset.ref)" title="Edit" class="cursor-pointer text-slate-600 hover:text-brand-800 p-1 text-sm"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button type="button" data-ref="${escapeAttr(p.ref)}" onclick="selectForEAA(this.dataset.ref)" title="EAA Forms" class="cursor-pointer text-brand-700 hover:text-brand-900 p-1 text-sm"><i class="fa-solid fa-file-contract"></i></button>
+              <button type="button" data-ref="${escapeAttr(p.ref)}" onclick="deleteProperty(this.dataset.ref)" title="Delete" class="cursor-pointer text-red-500 hover:text-red-700 p-1 text-sm"><i class="fa-solid fa-trash-can"></i></button>
             </div>
           </td>
         `;
@@ -1028,7 +1088,7 @@
         document.getElementById('edit-efficiency').value = '-- %';
       }
 
-      let fullPrice = unit === 'THOUSAND' ? (price * 1000) : (price * 10000);
+      const fullPrice = unit === 'THOUSAND' ? (price * 1000) : (price * 10000);
       if (fullPrice > 0 && saleable > 0) {
         document.getElementById('edit-saleablePrice').value = '$' + Math.round(fullPrice / saleable).toLocaleString();
       } else {
@@ -1041,7 +1101,7 @@
       const nextSku = getNextSku();
       document.getElementById('edit-id').value = '';
       document.getElementById('edit-ref').value = nextSku;
-      document.getElementById('form-title-text').innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 新增樓盤資料 (${nextSku})`;
+      document.getElementById('form-title-text').innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 新增樓盤資料 (${escapeHtml(nextSku)})`;
       renderPhotoGrid([]);
       togglePriceUnitOption();
       switchTab('edit');
@@ -1073,7 +1133,7 @@
       document.getElementById('edit-agentLicence').value = p.agentLicence || '';
       document.getElementById('edit-notes').value = p.notes || '';
 
-      document.getElementById('form-title-text').innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 編輯樓盤 : ${p.ref} (${p.titleZh}) — 最後更新: ${formatDateTime(p.updatedAt)}`;
+      document.getElementById('form-title-text').innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 編輯樓盤 : ${escapeHtml(p.ref)} (${escapeHtml(p.titleZh)}) — 最後更新: ${escapeHtml(formatDateTime(p.updatedAt))}`;
       calculateRates();
       renderPhotoGrid(p.photos || []);
       switchTab('edit');
@@ -1125,7 +1185,7 @@
       const editId = document.getElementById('edit-id').value.trim();
       const currentRef = document.getElementById('edit-ref').value.trim() || getNextSku();
       const titleZh = document.getElementById('edit-titleZh').value.trim();
-      
+
       if (!titleZh) {
         alert('請先輸入中文物業/屋苑名稱！');
         document.getElementById('edit-titleZh').focus();
@@ -1151,8 +1211,8 @@
         unit: document.getElementById('edit-unit').value.trim(),
         price: parseFloat(document.getElementById('edit-price').value) || 0,
         priceUnit: document.getElementById('edit-price-unit').value,
-        grossArea: parseInt(document.getElementById('edit-grossArea').value) || 0,
-        saleableArea: parseInt(document.getElementById('edit-saleableArea').value) || 0,
+        grossArea: parseInt(document.getElementById('edit-grossArea').value, 10) || 0,
+        saleableArea: parseInt(document.getElementById('edit-saleableArea').value, 10) || 0,
         view: document.getElementById('edit-view').value.trim(),
         layout: document.getElementById('edit-layout').value.trim(),
         mgmt: document.getElementById('edit-mgmt').value.trim(),
@@ -1295,7 +1355,7 @@
         await syncPropertyToSupabase(existingProp);
         const titleTextEl = document.getElementById('form-title-text');
         if (titleTextEl) {
-          titleTextEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 編輯樓盤 : ${existingProp.ref} (${existingProp.titleZh || ''}) — 最後更新: ${formatDateTime(existingProp.updatedAt)}`;
+          titleTextEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 編輯樓盤 : ${escapeHtml(existingProp.ref)} (${escapeHtml(existingProp.titleZh || '')}) — 最後更新: ${escapeHtml(formatDateTime(existingProp.updatedAt))}`;
         }
         renderListings();
         alert('相片已成功上傳至專屬資料夾並同步至雲端！');
@@ -1311,10 +1371,10 @@
         const div = document.createElement('div');
         div.className = 'relative group border border-slate-300 rounded overflow-hidden bg-white shadow-2xs';
         div.innerHTML = `
-          <input type="hidden" class="grid-photo-url" value="${url}"/>
-          <img src="${url}" onclick="openImageModal('${url}')" class="w-full h-20 object-cover cursor-pointer"/>
+          <input type="hidden" class="grid-photo-url" value="${escapeAttr(url)}"/>
+          <img src="${escapeAttr(url)}" alt="Photo ${idx + 1}" onerror="this.src='${FALLBACK_PHOTO}'" data-photo-url="${escapeAttr(url)}" onclick="openImageModal(this.dataset.photoUrl)" class="w-full h-20 object-cover cursor-pointer"/>
           ${idx === 0 ? '<span class="absolute top-1 left-1 bg-brand-800 text-white text-[9px] px-1 font-bold">封面</span>' : ''}
-          <button type="button" onclick="removePhotoAndStorage('${url}', this)" class="cursor-pointer absolute top-1 right-1 bg-red-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">×</button>
+          <button type="button" data-photo-url="${escapeAttr(url)}" onclick="removePhotoAndStorage(this.dataset.photoUrl, this)" class="cursor-pointer absolute top-1 right-1 bg-red-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">×</button>
         `;
         container.appendChild(div);
       });
@@ -1323,7 +1383,8 @@
     async function removePhotoAndStorage(url, buttonElement) {
       if (confirm('確定要從雲端永久刪除這張相片嗎？')) {
         await deletePhotoFromSupabaseStorage(url);
-        buttonElement.closest('.relative').remove();
+        const card = buttonElement.closest('.relative');
+        if (card) card.remove();
 
         const photoEls = document.querySelectorAll('.grid-photo-url');
         const remainingPhotos = Array.from(photoEls).map(el => el.value).filter(Boolean);
@@ -1336,7 +1397,7 @@
           existingProp.updatedAt = new Date().toISOString();
           savePropertiesToStorage();
           await syncPropertyToSupabase(existingProp);
-          document.getElementById('form-title-text').innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 編輯樓盤 : ${existingProp.ref} (${existingProp.titleZh}) — 最後更新: ${formatDateTime(existingProp.updatedAt)}`;
+          document.getElementById('form-title-text').innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-800"></i> 編輯樓盤 : ${escapeHtml(existingProp.ref)} (${escapeHtml(existingProp.titleZh)}) — 最後更新: ${escapeHtml(formatDateTime(existingProp.updatedAt))}`;
           renderListings();
         }
 
@@ -1408,36 +1469,49 @@
     }
 
     function openImageModal(url) {
-      document.getElementById('modal-img-element').src = url;
+      document.getElementById('modal-img-element').src = url || FALLBACK_PHOTO;
       document.getElementById('image-modal').classList.remove('hidden');
     }
 
     function closeImageModal() {
       document.getElementById('image-modal').classList.add('hidden');
+      document.getElementById('modal-img-element').src = '';
     }
 
     function populateEAADropdown() {
       const select = document.getElementById('eaa-property-select');
+      const previousValue = select.value;
       select.innerHTML = '';
       if (properties.length === 0) {
         select.innerHTML = '<option value="">-- 暫無樓盤 --</option>';
         return;
       }
       properties.forEach(p => {
-        let opt = document.createElement('option');
+        const opt = document.createElement('option');
         opt.value = p.ref;
-        opt.innerText = `${p.ref} - ${p.titleZh}`;
+        opt.innerText = `${p.ref} - ${p.titleZh || p.titleEn || ''}`;
         select.appendChild(opt);
       });
+      if (previousValue && properties.some(p => p.ref === previousValue)) {
+        select.value = previousValue;
+      }
     }
 
     function selectForEAA(refOrId) {
+      populateEAADropdown();
       document.getElementById('eaa-property-select').value = refOrId;
       switchTab('eaa');
     }
 
     function setEAAFormType(type) {
       currentEAAFormType = type;
+      document.querySelectorAll('.eaa-form-btn').forEach(btn => {
+        btn.className = "eaa-form-btn cursor-pointer px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold";
+      });
+      const activeBtn = document.getElementById(`btn-${type}`);
+      if (activeBtn) {
+        activeBtn.className = "eaa-form-btn cursor-pointer px-3 py-1.5 bg-brand-800 text-white text-xs font-bold";
+      }
       renderEAAForm();
     }
 
@@ -1449,20 +1523,21 @@
         formContainer.innerHTML = '<div class="text-center text-slate-400 py-8">請先新增樓盤。</div>';
         return;
       }
+      const addressDetail = [p.block, p.floor, p.unit].filter(Boolean).join(' ') || '--';
       formContainer.innerHTML = `
         <div class="text-center border-b pb-4 space-y-1">
-          <h1 class="text-base font-bold text-slate-900">地產代理協議表格 (${currentEAAFormType.toUpperCase()})</h1>
+          <h1 class="text-base font-bold text-slate-900">地產代理協議表格 (${escapeHtml(currentEAAFormType.toUpperCase())})</h1>
           <p class="text-xs text-brand-800 font-bold">和興地產 Wo Hing Property Agency (牌照號碼: E-113178)</p>
         </div>
         <div class="space-y-2 text-xs">
-          <p><strong>樓盤編號 SKU:</strong> ${p.ref}</p>
-          <p><strong>物業名稱:</strong> ${p.titleZh} (${p.titleEn})</p>
-          <p><strong>地區 / 地址:</strong> ${p.district} - ${p.block || ''} ${p.floor || ''} ${p.unit || ''}</p>
-          <p><strong>實用面積:</strong> ${p.saleableArea} sq.ft | <strong>叫價:</strong> ${formatPriceDisplay(p)}</p>
-          <p><strong>間隔及特色:</strong> ${p.layout || '--'} | <strong>景觀 / 朝向:</strong> ${p.view || '--'} | <strong>管理費 / 入伙年份:</strong> ${p.mgmt || '--'}</p>
-          <p><strong>聯絡人:</strong> ${p.contactName || '--'} (${p.contactPhone || '--'}) - 經辦營業員牌照號碼: ${p.agentLicence || '--'}</p>
-          <p><strong>備註 / 睇樓安排:</strong> ${p.notes || '--'}</p>
-          <p><strong>最後更新時間:</strong> ${formatDateTime(p.updatedAt)}</p>
+          <p><strong>樓盤編號 SKU:</strong> ${escapeHtml(p.ref)}</p>
+          <p><strong>物業名稱:</strong> ${escapeHtml(p.titleZh)} (${escapeHtml(p.titleEn)})</p>
+          <p><strong>地區 / 地址:</strong> ${escapeHtml(p.district)} - ${escapeHtml(addressDetail)}</p>
+          <p><strong>實用面積:</strong> ${escapeHtml(p.saleableArea)} sq.ft | <strong>叫價:</strong> ${escapeHtml(formatPriceDisplay(p))}</p>
+          <p><strong>間隔及特色:</strong> ${escapeHtml(p.layout || '--')} | <strong>景觀 / 朝向:</strong> ${escapeHtml(p.view || '--')} | <strong>管理費 / 入伙年份:</strong> ${escapeHtml(p.mgmt || '--')}</p>
+          <p><strong>聯絡人:</strong> ${escapeHtml(p.contactName || '--')} (${escapeHtml(p.contactPhone || '--')}) - 經辦營業員牌照號碼: ${escapeHtml(p.agentLicence || '--')}</p>
+          <p><strong>備註 / 睇樓安排:</strong> ${escapeHtml(p.notes || '--')}</p>
+          <p><strong>最後更新時間:</strong> ${escapeHtml(formatDateTime(p.updatedAt))}</p>
         </div>
       `;
     }
@@ -1476,16 +1551,16 @@
         return;
       }
       closed.forEach(p => {
-        let tr = document.createElement('tr');
+        const tr = document.createElement('tr');
         tr.className = 'border-b border-slate-200';
         tr.innerHTML = `
-          <td class="p-3 font-bold">${p.ref}</td>
-          <td class="p-3 font-bold">${p.titleZh}</td>
-          <td class="p-3">${p.status}</td>
-          <td class="p-3 font-bold text-brand-800">${formatPriceDisplay(p)}</td>
-          <td class="p-3">${p.saleableArea} ft</td>
-          <td class="p-3">${p.contactName || '--'} ${p.contactPhone ? `(${p.contactPhone})` : ''} | ${p.agentLicence || '--'}</td>
-          <td class="p-3">${p.notes || '--'}</td>
+          <td class="p-3 font-bold whitespace-nowrap">${escapeHtml(p.ref)}</td>
+          <td class="p-3 font-bold">${escapeHtml(p.titleZh)}</td>
+          <td class="p-3 whitespace-nowrap">${escapeHtml(p.status)}</td>
+          <td class="p-3 font-bold text-brand-800 whitespace-nowrap">${escapeHtml(formatPriceDisplay(p))}</td>
+          <td class="p-3 whitespace-nowrap">${escapeHtml(p.saleableArea)} ft</td>
+          <td class="p-3">${escapeHtml(p.contactName || '--')} ${p.contactPhone ? `(${escapeHtml(p.contactPhone)})` : ''} | ${escapeHtml(p.agentLicence || '--')}</td>
+          <td class="p-3">${escapeHtml(p.notes || '--')}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1499,7 +1574,7 @@
 
       const loan = price * ltv;
       const n = years * 12;
-      const monthly = rate > 0 ? (loan * rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1) : loan / n;
+      const monthly = rate > 0 ? (loan * rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1) : (n > 0 ? loan / n : 0);
 
       document.getElementById('res-downpayment').innerText = '$' + Math.round(price - loan).toLocaleString();
       document.getElementById('res-loanamount').innerText = '$' + Math.round(loan).toLocaleString();
