@@ -47,14 +47,13 @@
       overflow-x: hidden;
     }
 
-    .table-scroll-box {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      overflow-y: visible;
-      -webkit-overflow-scrolling: touch;
-    }
-
+  .table-scroll-box {
+  width: 100%;
+  max-width: 100%;
+  max-height: 70vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
     .property-grid-table {
       width: 100%;
       min-width: 1380px;
@@ -130,7 +129,7 @@
   </header>
 
   <!-- MAIN APP CONTAINER -->
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full min-w-0 space-y-6">
+<main class="max-w-9xl mx-auto px-6 sm:px-8 py-8 flex-1 w-full min-w-0 space-y-8">
 
     <!-- METRICS DASHBOARD -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
