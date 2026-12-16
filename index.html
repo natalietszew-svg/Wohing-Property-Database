@@ -130,7 +130,7 @@
   </header>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full min-w-0 space-y-6">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full min-w-0 space-y-6">
 
     <!-- METRICS DASHBOARD -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
@@ -226,8 +226,8 @@
 
       <!-- MAIN PROPERTIES TABLE -->
       <div class="bg-white border border-brand-200 shadow-2xs overflow-hidden">
-        <div class="table-scroll-box">
-          <table class="property-grid-table text-left text-sm">
+       <div class="table-scroll-box">
+  <table class="property-grid-table text-left text-sm">
             <thead>
               <tr class="bg-brand-900 text-brand-100 text-xs tracking-wider font-semibold">
                 <th class="p-3.5 whitespace-nowrap" data-i18n="th_ref">編號 SKU</th>
@@ -1050,10 +1050,10 @@
           </td>
           <td class="p-3.5 font-bold text-brand-800 text-base whitespace-nowrap">${escapeHtml(priceDisplay)}</td>
           <td class="p-3.5 font-semibold text-slate-800 whitespace-nowrap">$${sqftPrice.toLocaleString()}</td>
-          <td class="p-3.5 text-xs space-y-0.5 max-w-[260px]">
-            <div class="font-bold text-slate-900 break-words">${escapeHtml(p.contactName || '--')} ${p.contactPhone ? `<span class="text-slate-600 font-normal">(${escapeHtml(p.contactPhone)})</span>` : ''}</div>
-            <div class="text-brand-800 font-semibold break-words">${p.agentLicence ? `牌照: ${escapeHtml(p.agentLicence)}` : ''}</div>
-            ${p.notes ? `<div class="text-[11px] text-amber-800 bg-amber-50 px-1.5 py-0.5 border border-amber-200 inline-block mt-0.5 break-words">${escapeHtml(p.notes)}</div>` : ''}
+         <td class="p-3.5 text-xs space-y-0.5 max-w-[260px]">
+            <div class="font-bold text-slate-900 break-words">${p.contactName || '--'} ${p.contactPhone ? `<span class="text-slate-600 font-normal">(${p.contactPhone})</span>` : ''}</div>
+            <div class="text-brand-800 font-semibold break-words">${p.agentLicence ? `牌照: ${p.agentLicence}` : ''}</div>
+            ${p.notes ? `<div class="text-[11px] text-amber-800 bg-amber-50 px-1.5 py-0.5 border border-amber-200 inline-block mt-0.5 break-words">${p.notes}</div>` : ''}
           </td>
           <td class="p-3.5 text-center whitespace-nowrap">
             <button type="button" data-photo-url="${escapeAttr(coverPhoto)}" onclick="openImageModal(this.dataset.photoUrl)" class="cursor-pointer relative group inline-block">
